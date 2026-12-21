@@ -10,10 +10,13 @@ Its goal is to clearly establish **what is included in the project**, **what is 
 The following features are included in the initial Minimum Viable Product (MVP):
 
 ### Order Management
-- Create new orders
+- Create and edit orders with one or more lines
 - View and list existing orders
 - Update order status according to the defined lifecycle
-- Search and filter orders by pickup date, status and key words
+- Search and filter orders by due date, status, fulfilment type and key words
+- Support pickup and delivery orders (address and recipient only)
+- Record optional advance payments, in full or in part
+- View and print the preparation list for a given day
 
 ### Customer Management
 - Associate customer information with an order
@@ -38,6 +41,11 @@ The following features are included in the initial Minimum Viable Product (MVP):
 ## Out of Scope (Explicitly Excluded)
 
 The following features are intentionally excluded from the MVP:
+
+### Delivery Logistics
+- Route planning
+- Driver assignment and tracking
+- Automatic delivery fees
 
 ### Payments and Billing
 - Online payment processing

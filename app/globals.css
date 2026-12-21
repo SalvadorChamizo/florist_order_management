@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Colours taken from the shop's paper order pad: pale green paper, blue ruling, indigo ink. */
+@theme {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --color-paper: #edf5f2;
+  --color-sheet: #fbfdfc;
+  --color-rule: #b9c3e0;
+  --color-band: #dbe2f3;
+  --color-ink: #1f2747;
+  --color-soft: #525c80;
+  --color-brand: #2b356b;
+  --color-brand-dark: #1d2550;
+  --color-alert: #a8243b;
+  --color-alert-band: #fbe6e9;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .field {
+    @apply block min-h-12 w-full rounded-md border border-soft/60 bg-white px-3 py-2 text-base text-ink;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-2 border-alert;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-md px-4 text-base font-semibold disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-secondary {
+    @apply border border-brand bg-sheet text-brand hover:bg-band;
+  }
+  .btn-danger {
+    @apply border border-alert bg-sheet text-alert hover:bg-alert-band;
+  }
+}
