@@ -24,7 +24,7 @@ As a result, security measures are **pragmatic rather than enterprise-grade**.
 
 ### Overview
 
-The system requires authentication for all API endpoints.
+The system requires authentication for all API endpoints except login.
 
 Authentication is handled outside the domain model and belongs to the infrastructure layer.
 
@@ -53,7 +53,9 @@ The system supports the following roles:
 ### Authorization Rules
 
 - All authenticated users can:
-    - Create orders
+    - Create and edit orders
+    - Record and remove payments
+    - View the preparation list
     - View orders
     - Update order status
 
@@ -67,7 +69,7 @@ Authorization is enforced at the application layer.
 
 ## API Security
 
-- All API endpoints require authentication
+- All API endpoints except login require authentication
 - Authorization checks are applied before executing business logic
 - The API does not expose internal domain entities directly
 - Input data is validated before processing
@@ -79,6 +81,8 @@ Authorization is enforced at the application layer.
 - Sensitive data is not exposed unnecessarily in API responses
 - Only required fields are returned to the client
 - Internal identifiers are treated as opaque values
+- Only the customer data needed for the order is stored
+- Photos of real orders and real customer data are never added to the repository; examples use invented data
 
 ---
 

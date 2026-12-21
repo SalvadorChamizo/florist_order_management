@@ -7,6 +7,7 @@ The floristry business experiences high demand during certain dates, such as Dí
 - Duplicate or lost orders
 - Difficulty tracking order status
 - Time-consuming record keeping
+- No quick way to see everything that must be prepared for a given day
 
 ## Problem Statement
 
@@ -37,6 +38,21 @@ The goal of this project is to create a digital system to manage flower orders e
 - Mobile app interface
 
 These items may be considered for future development but are not part of the initial MVP.
+
+## What a Paper Order Looks Like
+
+Reviewing real delivery notes ("albaranes") shows that an order usually has:
+
+- A handwritten number, the due date and sometimes a part of the day ("Friday afternoon")
+- The customer's name and phone number
+- Several lines, each with a quantity, a type of arrangement and a free-text description of flowers and colours
+- Details that affect preparation, such as size or the position of the niche ("1st", "3rd", "low")
+- Containers that the customer has to bring to the shop
+- Lines that refer to a previous one ("same carnations as above")
+- Price left blank when the order is taken
+
+Customers may pay in advance, in full or in part, but do not have to.
+Orders for Día de los Santos are collected in the shop. On other dates, such as San Valentín or Día de la Madre, the shop also delivers.
 
 ## Current Paper Process
 
