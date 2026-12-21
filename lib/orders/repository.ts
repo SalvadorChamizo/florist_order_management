@@ -29,6 +29,15 @@ export async function listProducts(sql: Sql): Promise<Product[]> {
     where active order by sort_order, name`;
 }
 
+/** Names already used in orders, offered as suggestions so that they are written the same way. */
+export async function listFlorists(sql: Sql): Promise<string[]> {
+  const rows = await sql<{ name: string }[]>`
+    select min(requested_florist) as name from public.order_lines
+    where requested_florist is not null
+    group by public.search_text(requested_florist) order by name limit 50`;
+  return rows.map((row) => row.name);
+}
+
 /** A phone or number typed with spaces is one term; otherwise every word must match. */
 export function searchTerms(query: string): string[] {
   const text = query.trim();
@@ -50,14 +59,15 @@ export async function listOrders(
       o.id, o.order_number as "orderNumber", o.status, o.fulfilment_type as "fulfilmentType",
       o.due_date::text as "dueDate", o.time_slot as "timeSlot",
       c.name as "customerName", c.phone_number as "customerPhone", o.total_price::text as "totalPrice",
-      l.summary, l.waiting as "waitingForContainer"
+      l.summary, l.waiting as "waitingForContainer", l.florists as "requestedFlorists"
     from public.orders o
     join public.customers c on c.id = o.customer_id
     cross join lateral (
       select
         string_agg(li.quantity || ' × ' || lower(p.name), ', ' order by li.position) as summary,
         bool_or(li.container_source = 'CUSTOMER' and not li.container_received) as waiting,
-        string_agg(concat_ws(' ', p.name, li.description), ' ') as search
+        string_agg(concat_ws(' ', p.name, li.description, li.requested_florist), ' ') as search,
+        string_agg(distinct li.requested_florist, ', ') as florists
       from public.order_lines li join public.products p on p.id = li.product_id
       where li.order_id = o.id
     ) l
@@ -87,6 +97,7 @@ export async function getOrder(sql: Sql, id: string): Promise<Order | null> {
         select json_agg(json_build_object(
           'id', li.id, 'productId', p.id, 'productName', p.name, 'quantity', li.quantity,
           'description', li.description, 'size', li.size, 'nichePosition', li.niche_position,
+          'requestedFlorist', li.requested_florist,
           'containerSource', li.container_source, 'containerReceived', li.container_received,
           'unitPrice', li.unit_price::text) order by li.position)
         from public.order_lines li join public.products p on p.id = li.product_id
@@ -224,6 +235,7 @@ async function insertLines(tx: TransactionSql, orderId: string, input: OrderInpu
     description: line.description,
     size: line.size,
     niche_position: line.nichePosition,
+    requested_florist: line.requestedFlorist,
     container_source: line.containerSource,
     container_received: line.containerReceived,
     unit_price: line.unitPrice,

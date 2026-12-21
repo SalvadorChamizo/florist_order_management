@@ -130,6 +130,7 @@ function LineRow({ line }: { line: OrderLine }) {
         <p className="font-semibold">{line.productName}</p>
         {details.some(Boolean) && <p>{details.filter(Boolean).join(" · ")}</p>}
         {line.description && <p className="whitespace-pre-line">{line.description}</p>}
+        {line.requestedFlorist && <p className="font-semibold">Lo hace {line.requestedFlorist}</p>}
         {line.containerSource === "CUSTOMER" &&
           (line.containerReceived ? (
             <p className="text-soft">Jardinera del cliente, ya en la tienda</p>

@@ -166,6 +166,7 @@ function OrderRow({ order }: { order: OrderSummary }) {
         <div className="order-last col-span-2 min-w-0 sm:order-none sm:col-span-1">
           <p>{order.summary}</p>
           {details.length > 0 && <p className="text-soft">{details.join(" · ")}</p>}
+          {order.requestedFlorists && <p className="font-semibold">Lo hace: {order.requestedFlorists}</p>}
           {order.waitingForContainer && <p className="font-semibold text-alert">Falta que traiga la jardinera</p>}
         </div>
         <div className="text-right">

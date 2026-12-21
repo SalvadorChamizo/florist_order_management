@@ -9,6 +9,8 @@ import { FULFILMENT_LABELS, SIZE_LABELS, TIME_SLOT_LABELS } from "@/lib/orders/l
 import type { FieldErrors, OrderFormValues } from "@/lib/orders/schema";
 import { FULFILMENT_TYPES, SIZES, TIME_SLOTS, type Order, type Product } from "@/lib/orders/types";
 
+const FLORISTS_LIST_ID = "florists";
+
 type LineValues = OrderFormValues["lines"][number];
 type KeyedLine = LineValues & { key: number };
 type Failure = { message: string; existingOrderId?: string };
@@ -22,6 +24,7 @@ function emptyLine(products: Product[]): LineValues {
     description: "",
     size: "",
     nichePosition: "",
+    requestedFlorist: "",
     containerSource: "SHOP",
     containerReceived: false,
     unitPrice: toPriceText(products[0]?.basePrice ?? null),
@@ -47,6 +50,7 @@ function initialValues(order: Order | undefined, products: Product[]): OrderForm
       description: line.description ?? "",
       size: line.size ?? "",
       nichePosition: line.nichePosition ?? "",
+      requestedFlorist: line.requestedFlorist ?? "",
       containerSource: line.containerSource,
       containerReceived: line.containerReceived,
       unitPrice: toPriceText(line.unitPrice),
@@ -54,9 +58,9 @@ function initialValues(order: Order | undefined, products: Product[]): OrderForm
   };
 }
 
-type Props = { products: Product[]; order?: Order; minDate: string };
+type Props = { products: Product[]; florists: string[]; order?: Order; minDate: string };
 
-export function OrderForm({ products, order, minDate }: Props) {
+export function OrderForm({ products, florists, order, minDate }: Props) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const idempotencyKey = useRef<string>(undefined);
@@ -122,6 +126,7 @@ export function OrderForm({ products, order, minDate }: Props) {
         description: line.description,
         size: line.size,
         nichePosition: line.nichePosition,
+        requestedFlorist: line.requestedFlorist,
         containerSource: line.containerSource,
         containerReceived: line.containerReceived,
         unitPrice: line.unitPrice,
@@ -285,6 +290,11 @@ export function OrderForm({ products, order, minDate }: Props) {
       </Section>
 
       <Section title="Qué lleva">
+        <datalist id={FLORISTS_LIST_ID}>
+          {florists.map((name) => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
         <ol className="divide-y divide-rule">
           {lines.map((line, index) => (
             <li key={line.key} className="py-5 first:pt-0" aria-label={`Línea ${index + 1}`}>
@@ -474,6 +484,20 @@ function LineFields({ line, products, errors, prefix, onChange }: LineFieldsProp
               autoComplete="off"
               value={line.unitPrice}
               onChange={(event) => onChange({ unitPrice: event.target.value })}
+            />
+          )}
+        </Field>
+      </div>
+      <div className="col-span-2">
+        <Field label="Quién lo hace" optional error={errors[`${prefix}.requestedFlorist`]}>
+          {(props) => (
+            <input
+              {...props}
+              list={FLORISTS_LIST_ID}
+              autoComplete="off"
+              placeholder="Si el cliente pide a alguien"
+              value={line.requestedFlorist}
+              onChange={(event) => onChange({ requestedFlorist: event.target.value })}
             />
           )}
         </Field>

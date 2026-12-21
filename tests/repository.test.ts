@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import postgres, { type Sql } from "postgres";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { addDays, today } from "@/lib/format";
@@ -7,6 +7,7 @@ import {
   changeStatus,
   createOrder,
   getOrder,
+  listFlorists,
   listOrders,
   listProducts,
   updateOrder,
@@ -38,7 +39,9 @@ describe.skipIf(!url)("orders in the database", () => {
       create schema if not exists auth;
       create table if not exists auth.users (id uuid primary key);`);
     await sql`insert into auth.users values (${userId}) on conflict do nothing`;
-    await sql.unsafe(readFileSync("supabase/migrations/20261221000000_initial_schema.sql", "utf8"));
+    for (const file of readdirSync("supabase/migrations").sort()) {
+      await sql.unsafe(readFileSync(`supabase/migrations/${file}`, "utf8"));
+    }
     productId = (await listProducts(sql))[0].id;
   });
   beforeEach(async () => {
@@ -118,6 +121,18 @@ describe.skipIf(!url)("orders in the database", () => {
     expect(await updateOrder(sql, id, 4, input())).toBe("closed");
     expect(await find({})).toEqual([]);
     expect(await find({ status: "COLLECTED" })).toEqual([id]);
+  });
+
+  it("keeps who makes each line, finds it and suggests the name once", async () => {
+    const line = orderForm(productId).lines[0];
+    const lines = [{ ...line, requestedFlorist: " Lucía " }, line];
+    const order = await create({ lines });
+    await create({ lines: [{ ...line, requestedFlorist: "lucia" }], customerName: "Ana Pérez" });
+    await create();
+    expect(order.lines.map((saved) => saved.requestedFlorist)).toEqual(["Lucía", null]);
+    expect(await find({ query: "lucia" })).toHaveLength(2);
+    expect((await listOrders(sql, { query: "maría lucia" })).orders[0].requestedFlorists).toBe("Lucía");
+    expect(await listFlorists(sql)).toHaveLength(1);
   });
 
   it("searches without accents and combines filters", async () => {

@@ -23,6 +23,7 @@ Each order line includes:
 - Quantity and product or arrangement type
 - Free-text description (flowers, colours, finish)
 - Size and niche position (optional)
+- Person the customer asks to make it (optional)
 - Whether the customer brings the container, and whether the shop has received it
 - Unit price (optional)
 
@@ -127,7 +128,7 @@ The system must show everything that has to be prepared for a given due date.
 
 **Acceptance Criteria**
 - Quantities are totalled by product and size
-- Each total can be expanded to see its order lines, with description and niche position
+- Each total can be expanded to see its order lines, with description, niche position and requested person
 - Canceled, collected and delivered orders are excluded
 - Lines waiting for a customer's container are highlighted
 - The list is printable

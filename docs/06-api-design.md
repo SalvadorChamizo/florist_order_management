@@ -32,7 +32,7 @@ Filters, which can be combined and are kept in the page address:
 | Status | `estado` | open orders |
 | Fulfilment type | `entrega` | both |
 
-Key words match the order number, customer name, phone number, product and line description.
+Key words match the order number, customer name, phone number, product, line description and requested person.
 Case and accents are ignored, and every word must match.
 Results are sorted by due date and part of the day, with a limit of 500 orders.
 

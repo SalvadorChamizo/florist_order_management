@@ -20,6 +20,7 @@ export type OrderLine = {
   description: string | null;
   size: Size | null;
   nichePosition: string | null;
+  requestedFlorist: string | null;
   containerSource: ContainerSource;
   containerReceived: boolean;
   unitPrice: string | null;
@@ -55,4 +56,4 @@ export type OrderSummary = Pick<
   | "customerName"
   | "customerPhone"
   | "totalPrice"
-> & { summary: string; waitingForContainer: boolean };
+> & { summary: string; requestedFlorists: string | null; waitingForContainer: boolean };

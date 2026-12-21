@@ -22,6 +22,7 @@ export function orderForm(productId = "00000000-0000-4000-8000-000000000001"): O
         description: "Claveles rojos con helecho",
         size: "LARGE",
         nichePosition: "1º",
+        requestedFlorist: "",
         containerSource: "CUSTOMER",
         containerReceived: false,
         unitPrice: "",

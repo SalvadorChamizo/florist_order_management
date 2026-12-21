@@ -30,7 +30,7 @@ You need Node.js 22 or later and a [Supabase](https://supabase.com) project.
 
 2. Copy `.env.example` to `.env.local` and fill in the first three values. `TEST_DATABASE_URL` is only for the tests.
 
-3. Create the tables. In Supabase, open the SQL editor and run the file in `supabase/migrations`.
+3. Create the tables. In Supabase, open the SQL editor and run the files in `supabase/migrations`, in order.
 
 4. Create the first user. In Supabase, open Authentication, add a user with an email and password, and then run this in the SQL editor:
 

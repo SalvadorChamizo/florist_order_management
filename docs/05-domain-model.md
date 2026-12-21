@@ -62,6 +62,7 @@ Represents one item of an order. It belongs to a single order and has no meaning
 - description: free text with flowers, colours and finish
 - size: optional (SMALL, MEDIUM or LARGE)
 - nichePosition: optional free text, such as "1st" or "low"
+- requestedFlorist: optional name of the person the customer asks to make it
 - containerSource: SHOP or CUSTOMER
 - containerReceived: whether a customer's container is already in the shop
 - unitPrice: optional price per unit

@@ -41,6 +41,7 @@ const lineSchema = z
     description: optionalText(1000),
     size: optionalChoice(SIZES),
     nichePosition: optionalText(60),
+    requestedFlorist: optionalText(60),
     containerSource: z.enum(CONTAINER_SOURCES),
     containerReceived: z.boolean(),
     unitPrice: optionalMoney,
