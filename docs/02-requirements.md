@@ -157,6 +157,7 @@ The system must ensure data persistence and consistency.
 
 - Orders must not be lost or duplicated
 - Partial or invalid data must not be persisted
+- An order must not be lost if the connection fails while saving; the user can retry
 - Data must be backed up automatically at least once a day
 - The day's orders can be printed in advance, so the shop can keep working if the connection fails
 

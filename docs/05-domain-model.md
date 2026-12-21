@@ -31,6 +31,7 @@ Represents a customer order for a floral arrangement, including its lifecycle an
 ### Attributes
 - id: unique identifier
 - orderNumber: human-readable order reference
+- version: number that increases with every change, used to detect simultaneous edits
 - status: current state of the order
 - fulfilmentType: PICKUP or DELIVERY
 - dueDate: date the order must be ready for pickup or delivery
@@ -113,7 +114,7 @@ Represents a type of floral arrangement or product offered by the floristería.
 ### Attributes
 - id: unique identifier
 - name: product name
-- basePrice: default price
+- basePrice: optional default price
 - description: optional description
 
 ### Responsibilities
@@ -129,7 +130,8 @@ Represents an internal system user (employee or administrator).
 
 ### Attributes
 - id: unique identifier
-- username: login identifier
+- email: login identifier
+- displayName: name shown in the application
 - role: user role (ADMIN or EMPLOYEE)
 
 ### Responsibilities

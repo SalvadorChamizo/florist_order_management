@@ -24,21 +24,21 @@ As a result, security measures are **pragmatic rather than enterprise-grade**.
 
 ### Overview
 
-The system requires authentication for all API endpoints except login.
+The system requires authentication for every page and operation except login.
 
 Authentication is handled outside the domain model and belongs to the infrastructure layer.
 
 ### Credentials Storage
 
-- User passwords are **never stored in plain text**
-- Passwords are stored as secure hashes
-- A strong one-way hashing algorithm is used (bcrypt)
+- Accounts, passwords and sessions are managed by Supabase Auth
+- Passwords are stored as secure hashes and never reach the application's tables
+- Users sign in with an email address and a password
+- The session is kept in cookies and checked on the server
 
-Example stored data:
-- username
-- passwordHash
+### Access to the Application
 
-The domain model does not have access to password data.
+An account alone gives no access. It also needs a row in `profiles`, which holds the name and role.
+Someone who registers without permission cannot see any order.
 
 ---
 
@@ -67,18 +67,19 @@ Authorization is enforced at the application layer.
 
 ---
 
-## API Security
+## Server Security
 
-- All API endpoints except login require authentication
+- All pages and Server Actions except login require authentication
+- Row level security is enabled without policies, so the public Supabase API cannot reach the data
+- The database connection string exists only on the server
 - Authorization checks are applied before executing business logic
-- The API does not expose internal domain entities directly
 - Input data is validated before processing
 
 ---
 
 ## Data Protection
 
-- Sensitive data is not exposed unnecessarily in API responses
+- Sensitive data is not exposed unnecessarily in responses
 - Only required fields are returned to the client
 - Internal identifiers are treated as opaque values
 - Only the customer data needed for the order is stored

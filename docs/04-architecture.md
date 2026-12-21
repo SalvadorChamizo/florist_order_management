@@ -43,10 +43,9 @@ The application is deployed as a single unit but internally organized into well-
 The system follows a layered architecture with the following conceptual layers:
 
 ### 1. Presentation Layer
-- Exposes RESTful APIs
-- Handles HTTP request and responses
-- Performs input validation
-- Maps external representations to internal data structures
+- Renders pages with React Server Components and Client Components
+- Exposes Server Actions for every change
+- Validates input and maps form values to internal data structures
 
 ### 2. Application Layer
 - Implements use cases and business workflows
@@ -84,30 +83,34 @@ This ensures:
 
 ---
 
-## Backend Architecture
+## Technology
 
-The backend is structured according to the layered model, with clear separation between:
+One TypeScript project contains the user interface and the server code:
 
-- Controllers (Presentation)
-- Services (Application)
-- Domain models (Domain)
-- Persistence and configuration (Infrastructure)
+- **Next.js (App Router) and React** for pages and Server Actions
+- **PostgreSQL**, hosted by Supabase, for data
+- **Supabase Auth** for accounts, passwords and sessions
+- **Zod** for input validation
+- **Tailwind CSS** for styles
 
-The backend exposes a REST API that serves as the single communication interface with the frontend.
+**Rationale**
+- One language and one deployment are easier for a single developer to maintain
+- PostgreSQL is standard, so the data can be moved to another provider
 
----
+**Alternatives Considered**
+- React with a Spring Boot REST API -> rejected because it means two languages and two deployments for a single shop
 
-## Frontend Architecture
+### Code Layout
 
-The frontend is implemented as a single-page application (SPA).
-
-**Key characteristics**
-- Component-based architecture
-- Clear separation between UI components, pages, and data access
-- Centralized API communication
-- Strong typing via TypeScript
-
-The frontend communicates exclusively with the backend via HTTP APIs.
+| Path | Contents |
+| --- | --- |
+| `app/` | Pages and Server Actions |
+| `components/` | Shared user interface components |
+| `lib/orders/` | Business rules, validation and database access for orders |
+| `lib/auth.ts` | Current user and access checks |
+| `proxy.ts` | Session refresh and redirect to the login page |
+| `supabase/migrations/` | Database schema |
+| `tests/` | Automated tests |
 
 ---
 
@@ -115,7 +118,9 @@ The frontend communicates exclusively with the backend via HTTP APIs.
 
 - Relational database
 - Centralized persistence layer
-- Transactions managed at the application boundary
+- Transactions managed in the database access functions
+- SQL written directly, without an ORM
+- Only the server connects to the database
 
 The data model is derived from the domain model to maintain consistency between business concepts and stored data.
 
